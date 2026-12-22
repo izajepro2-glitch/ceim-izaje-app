@@ -1,7 +1,9 @@
 {
-  "name": "CEIM Izaje y Cami\u00f3n Pluma",
+  "name": "CEIM Izaje y Camión Pluma",
   "short_name": "CEIM Izaje",
+  "description": "PWA interactiva para repaso CEIM, cálculos en terreno y validación MEL.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0f172a",
