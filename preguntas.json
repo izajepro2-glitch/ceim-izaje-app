@@ -1,77 +1,9 @@
 [
   {
-    "id": 101636,
-    "ref": "101636.jpg",
-    "pregunta": "Precauciones al posicionar la pluma en suelo mal compactado (1-5).",
-    "opciones": [
-      "a) 1 y 2",
-      "b) 1,3",
-      "c) 1,2 y 5",
-      "d) 1,2,3,4",
-      "e) 2,3,4,5"
-    ],
-    "correcta": null,
-    "explicacion": "Falta transcribir las premisas 1-5 desde la pauta original antes de fijar la clave."
-  },
-  {
-    "id": 101633,
-    "ref": "101633.jpg",
-    "pregunta": "SEÑALES MANUALES UNIVERSALES: señal de gancho auxiliar.",
-    "opciones": [
-      "a) Subir lentamente el gancho",
-      "b) Bajar pluma",
-      "c) Detener el movimiento",
-      "d) Utilice Gancho Auxiliar"
-    ],
-    "correcta": 3,
-    "explicacion": "Validar esquema de referencia frente a ASME B30.5/B30.22."
-  },
-  {
-    "id": 101632,
-    "ref": "101632.jpg",
-    "pregunta": "¿Qué es un levante complejo? Seleccione combinación.",
-    "opciones": [
-      "a) 1 y 2",
-      "b) 1,3",
-      "c) 1,2,3,4",
-      "d) 1,3,4,5",
-      "e) 2,3,4,5",
-      "f) 6"
-    ],
-    "correcta": null,
-    "explicacion": "Falta el listado de condiciones 1-6 en la captura."
-  },
-  {
-    "id": 101630,
-    "ref": "101630.jpg",
-    "pregunta": "Peso de tubería: Ø ext 22\", espesor 4 mm, 7,85 ton/m³, largo 6 m.",
-    "opciones": [
-      "a) 4,4 Ton",
-      "b) 3,4 Ton",
-      "c) 2,400 Kg",
-      "d) 328 kg"
-    ],
-    "correcta": 3,
-    "explicacion": "Masa teórica ~328-331 kg; revisar si tu simulador tenía un distractor mal cargado."
-  },
-  {
-    "id": 101631,
-    "ref": "101631.jpg",
-    "pregunta": "SEÑALES MANUALES: brazo extendido apuntando hacia un lado.",
-    "opciones": [
-      "a) Detener movimiento",
-      "b) Extender Pluma",
-      "c) Sacar estabilizadores",
-      "d) Giro en dirección de la mano",
-      "e) Parada de emergencia"
-    ],
-    "correcta": 3,
-    "explicacion": "Brazo extendido indica giro hacia el lado señalado."
-  },
-  {
     "id": 101613,
     "ref": "101613.jpg",
-    "pregunta": "SEÑALES MANUALES: subir pluma.",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: Brazo extendido, dedos cerrados, pulgar apuntando hacia arriba.",
     "opciones": [
       "a) Subir pluma y bajar carga",
       "b) Subir gancho principal",
@@ -80,6 +12,343 @@
       "e) Subir pluma"
     ],
     "correcta": 4,
-    "explicacion": "Señal de elevación de pluma."
+    "explicacion": "Según ASME B30.5/B30.22, el brazo extendido con el pulgar hacia arriba indica subir pluma (elevar el brazo)."
+  },
+  {
+    "id": 101612,
+    "ref": "101612.jpg",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: Señal para subir lentamente el gancho (movimiento lento).",
+    "opciones": [
+      "a) Subir lentamente el gancho",
+      "b) Bajar pluma",
+      "c) Detener el movimiento",
+      "d) Utilice Gancho Auxiliar"
+    ],
+    "correcta": 0,
+    "explicacion": "Para indicar movimiento lento se usa la señal de la maniobra y se coloca la otra mano inmóvil frente a la mano que realiza la señal."
+  },
+  {
+    "id": 101616,
+    "ref": "101616.jpg",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: Brazo extendido horizontalmente con la palma abierta hacia abajo, moviéndose de lado a lado.",
+    "opciones": [
+      "a) Subir lentamente el gancho",
+      "b) Bajar pluma",
+      "c) Detener el movimiento",
+      "d) Utilice Gancho Auxiliar"
+    ],
+    "correcta": 2,
+    "explicacion": "Brazo extendido con palma hacia abajo en movimiento horizontal indica detener el movimiento en curso (Stop)."
+  },
+  {
+    "id": 101631,
+    "ref": "101631.jpg",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: Brazo extendido apuntando con el dedo en la dirección deseada.",
+    "opciones": [
+      "a) Detener movimiento",
+      "b) Extender Pluma",
+      "c) Sacar estabilizadores",
+      "d) Giro en dirección de la mano",
+      "e) Parada de emergencia"
+    ],
+    "correcta": 3,
+    "explicacion": "El brazo extendido apuntando indica girar la pluma (swing) en la dirección que señala la mano."
+  },
+  {
+    "id": 101633,
+    "ref": "101633.jpg",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES UNIVERSALES: Golpear ligeramente el codo con la otra mano (señal de gancho auxiliar).",
+    "opciones": [
+      "a) Subir lentamente el gancho",
+      "b) Bajar pluma",
+      "c) Detener el movimiento",
+      "d) Utilice Gancho Auxiliar"
+    ],
+    "correcta": 3,
+    "explicacion": "Golpear el codo con la mano contraria indica utilizar el gancho auxiliar (whipline)."
+  },
+  {
+    "id": 102001,
+    "ref": "practica_01",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: ¿Cuál es la señal correcta para 'Parada de Emergencia'?",
+    "opciones": [
+      "a) Un brazo extendido con la palma hacia abajo",
+      "b) Ambos brazos extendidos horizontalmente con las palmas hacia abajo, moviéndolos rápidamente de lado a lado",
+      "c) Un puño cerrado levantado por encima de la cabeza",
+      "d) Cruzar ambos brazos frente al pecho"
+    ],
+    "correcta": 1,
+    "explicacion": "La parada de emergencia se señaliza con ambos brazos extendidos, palmas hacia abajo, moviéndolos rápidamente hacia adelante y atrás."
+  },
+  {
+    "id": 102002,
+    "ref": "practica_02",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: Ambos puños frente al cuerpo con los pulgares apuntando hacia afuera (alejándose del cuerpo). ¿Qué indica?",
+    "opciones": [
+      "a) Retraer pluma telescópica",
+      "b) Extender pluma telescópica",
+      "c) Asegurar la carga",
+      "d) Subir ambos ganchos"
+    ],
+    "correcta": 1,
+    "explicacion": "Pulgares hacia afuera indica extender la pluma telescópica; pulgares hacia adentro indica retraerla."
+  },
+  {
+    "id": 102003,
+    "ref": "practica_03",
+    "categoria": "Señales Manuales",
+    "pregunta": "SEÑALES MANUALES: Un brazo extendido con el pulgar hacia abajo y el dedo índice flexionado y extendido.",
+    "opciones": [
+      "a) Bajar pluma",
+      "b) Bajar la pluma y subir la carga",
+      "c) Bajar la carga lentamente",
+      "d) Detener giro"
+    ],
+    "correcta": 1,
+    "explicacion": "Es una maniobra combinada: pulgar abajo (bajar pluma) mientras se flexionan los dedos (subir carga)."
+  },
+  {
+    "id": 102004,
+    "ref": "practica_04",
+    "categoria": "Señales Manuales",
+    "pregunta": "En una maniobra de izaje donde el operador pierde contacto visual directo con el rigger, ¿qué debe hacer?",
+    "opciones": [
+      "a) Continuar la maniobra lentamente guiándose por instinto",
+      "b) Detener inmediatamente la maniobra hasta restablecer comunicación visual o radial clara",
+      "c) Acelerar el giro para volver a ver al rigger",
+      "d) Bajar la carga de golpe"
+    ],
+    "correcta": 1,
+    "explicacion": "Por seguridad operacional, si se pierde la visual o la comunicación con el rigger, se debe detener el equipo de inmediato."
+  },
+  {
+    "id": 101630,
+    "ref": "101630.jpg",
+    "categoria": "Cálculo de Cargas",
+    "pregunta": "Peso aproximado de una tubería de acero: Ø exterior 22\", espesor 4 mm, densidad 7,85 ton/m³, largo 6 m.",
+    "opciones": [
+      "a) 4,4 Ton",
+      "b) 3,4 Ton",
+      "c) 2,400 Kg",
+      "d) 328 kg"
+    ],
+    "correcta": 3,
+    "explicacion": "Øext = 22 × 0,0254 = 0,5588 m. Área ≈ π × Ø × espesor ≈ 3,1416 × 0,5588 × 0,004 ≈ 0,00702 m². Volumen = 0,00702 × 6 ≈ 0,0421 m³. Peso = 0,0421 × 7850 ≈ 330 kg (opción d: 328 kg)."
+  },
+  {
+    "id": 102005,
+    "ref": "practica_05",
+    "categoria": "Cálculo de Cargas",
+    "pregunta": "EJERCICIO: Un bloque macizo de hormigón armado (densidad 2,4 ton/m³) mide 2 m de largo × 1,5 m de ancho × 1 m de alto. ¿Cuál es su peso?",
+    "opciones": [
+      "a) 3,6 Ton",
+      "b) 5,4 Ton",
+      "c) 7,2 Ton",
+      "d) 8,5 Ton"
+    ],
+    "correcta": 2,
+    "explicacion": "Volumen = 2 × 1,5 × 1 = 3 m³. Peso = 3 m³ × 2,4 ton/m³ = 7,2 Ton."
+  },
+  {
+    "id": 102006,
+    "ref": "practica_06",
+    "categoria": "Cálculo de Cargas",
+    "pregunta": "EJERCICIO: Una plancha de acero (densidad 7,85 ton/m³) mide 3 m × 1,5 m y tiene un espesor de 20 mm (0,02 m). ¿Cuánto pesa?",
+    "opciones": [
+      "a) 706,5 kg",
+      "b) 540 kg",
+      "c) 820 kg",
+      "d) 1.413 kg"
+    ],
+    "correcta": 0,
+    "explicacion": "Volumen = 3 × 1,5 × 0,02 = 0,09 m³. Peso = 0,09 × 7.850 kg/m³ = 706,5 kg."
+  },
+  {
+    "id": 102007,
+    "ref": "practica_07",
+    "categoria": "Cálculo de Cargas",
+    "pregunta": "EJERCICIO: Una carga pesa 1.800 kg y se le suman accesorios de izaje (eslingas, grilletes, gancho y yugo) que pesan 200 kg. ¿Cuál es el peso bruto total que debe considerar en la tabla de carga?",
+    "opciones": [
+      "a) 1.600 kg",
+      "b) 1.800 kg",
+      "c) 2.000 kg",
+      "d) 2.200 kg"
+    ],
+    "correcta": 2,
+    "explicacion": "El peso bruto total siempre es la suma de la carga neta más todos los accesorios de izaje y elementos bajo la pluma (1.800 + 200 = 2.000 kg)."
+  },
+  {
+    "id": 101625,
+    "ref": "101625.jpg",
+    "categoria": "Eslingas y Ángulos",
+    "pregunta": "EJERCICIO: Se iza una carga con 2 eslingas formando un ángulo horizontal de 60°. Si la distancia entre los dos puntos de amarre en la carga es de 3 m, ¿qué largo mínimo aproximado debe tener cada eslinga (del punto de amarre al gancho)?",
+    "opciones": [
+      "a) 1,5 m",
+      "b) 2,1 m",
+      "c) 3,0 m",
+      "d) 4,2 m"
+    ],
+    "correcta": 2,
+    "explicacion": "En un triángulo equilátero (60° en la base), la mitad de la base es 1,5 m. L = (d/2) / cos(60°) = 1,5 / 0,5 = 3,0 m."
+  },
+  {
+    "id": 102008,
+    "ref": "practica_08",
+    "categoria": "Eslingas y Ángulos",
+    "pregunta": "EJERCICIO: Una carga de 4.000 kg es izada con un estrobo de 2 ramales formando un ángulo de 60° respecto a la horizontal. ¿Cuál es la tensión aproximada en cada ramal?",
+    "opciones": [
+      "a) 2.000 kg",
+      "b) 2.309 kg",
+      "c) 2.828 kg",
+      "d) 4.000 kg"
+    ],
+    "correcta": 1,
+    "explicacion": "Tensión = (Peso / N° ramales) / sen(60°). T = (4.000 / 2) / 0,866 = 2.000 / 0,866 ≈ 2.309 kg por ramal."
+  },
+  {
+    "id": 102009,
+    "ref": "practica_09",
+    "categoria": "Eslingas y Ángulos",
+    "pregunta": "EJERCICIO: Si el ángulo de una eslinga de 2 ramales baja de 60° a 30° respecto a la horizontal, ¿qué ocurre con la tensión en cada ramal?",
+    "opciones": [
+      "a) Disminuye a la mitad",
+      "b) Se mantiene igual",
+      "c) Aumenta significativamente (se duplica respecto a la mitad del peso)",
+      "d) Baja a cero"
+    ],
+    "correcta": 2,
+    "explicacion": "A 30°, sen(30°) = 0,5, por lo que la tensión en cada ramal se vuelve igual al peso total de la carga ((P/2) / 0,5 = P)."
+  },
+  {
+    "id": 102010,
+    "ref": "practica_10",
+    "categoria": "Eslingas y Ángulos",
+    "pregunta": "¿Cuál es el ángulo mínimo recomendado respecto a la horizontal para trabajar con eslingas sin generar tensiones excesivas?",
+    "opciones": [
+      "a) 15°",
+      "b) 30°",
+      "c) 45°",
+      "d) 60°"
+    ],
+    "correcta": 2,
+    "explicacion": "Por regla general en maniobras de izaje, se recomienda no trabajar con ángulos inferiores a 45° respecto a la horizontal (si es menor a 30° se considera inseguro/prohibido)."
+  },
+  {
+    "id": 101636,
+    "ref": "101636.jpg",
+    "categoria": "Estabilización y Terreno",
+    "pregunta": "Precauciones al posicionar el camión pluma en suelo mal compactado o blando:",
+    "opciones": [
+      "a) Retraer los estabilizadores para no hundir el suelo",
+      "b) Utilizar almohadillas/placas de reparto de mayor superficie y verificar nivelación y compactación del terreno",
+      "c) Aumentar la presión de los neumáticos al máximo",
+      "d) Operar solo con la carga alejada al máximo radio"
+    ],
+    "correcta": 1,
+    "explicacion": "En suelos blandos o mal compactados se debe aumentar el área de apoyo usando durmientes o placas de reparto certificadas bajo los estabilizadores y nivelar el equipo."
+  },
+  {
+    "id": 102011,
+    "ref": "practica_11",
+    "categoria": "Estabilización y Terreno",
+    "pregunta": "Al desplegar los estabilizadores de un camión pluma, ¿qué regla de seguridad es fundamental?",
+    "opciones": [
+      "a) Sacarlos solo hasta la mitad si la carga es liviana",
+      "b) Extenderlos al 100% según la configuración de la tabla de carga y dejar el equipo nivelado",
+      "c) Dejar un estabilizador en el aire para ahorrar tiempo",
+      "d) No usar placas de reparto en asfalto"
+    ],
+    "correcta": 1,
+    "explicacion": "Los estabilizadores deben extenderse según lo especificado en el diagrama/tabla de carga y el camión debe quedar perfectamente nivelado."
+  },
+  {
+    "id": 102012,
+    "ref": "practica_12",
+    "categoria": "Estabilización y Terreno",
+    "pregunta": "¿Por qué no se debe posicionar un estabilizador muy cerca del borde de una zanja o excavación?",
+    "opciones": [
+      "a) Porque se ensucia la zapata",
+      "b) Porque el peso transmitido puede provocar el colapso del talud y el volcamiento del equipo",
+      "c) Porque impide ver el gancho",
+      "d) Porque reduce el alcance hidráulico"
+    ],
+    "correcta": 1,
+    "explicacion": "La presión de apoyo puede derrumbar la excavación (regla general: mantener distancia mínima al menos igual a la profundidad de la zanja, o según estudio de suelo)."
+  },
+  {
+    "id": 101632,
+    "ref": "101632.jpg",
+    "categoria": "Levante Complejo y Riesgos",
+    "pregunta": "¿Qué característica define a un levante complejo o crítico?",
+    "opciones": [
+      "a) Cargar cajas livianas en terreno plano",
+      "b) Maniobras sobre el 75%-80% de la capacidad de tabla, con dos grúas en tándem, cerca de líneas eléctricas o sobre instalaciones críticas",
+      "c) Mover la pluma sin carga para inspección",
+      "d) Estacionar el camión en el patio de maniobras"
+    ],
+    "correcta": 1,
+    "explicacion": "Un levante crítico/complejo involucra alto porcentaje de capacidad, izaje en tándem, proximidad a líneas energizadas, personal/instalaciones críticas o centro de gravedad desplazado."
+  },
+  {
+    "id": 101620,
+    "ref": "101620.jpg",
+    "categoria": "Levante Complejo y Riesgos",
+    "pregunta": "¿Cuáles son los principales riesgos materiales asociados al levante/izaje y conducción de camión pluma?",
+    "opciones": [
+      "a) Solo pinchazo de neumáticos",
+      "b) Caída de carga suspendida, volcamiento del equipo, contacto con líneas eléctricas y colisión/atropello",
+      "c) Desgaste del asiento del operador",
+      "d) Falta de aire acondicionado"
+    ],
+    "correcta": 1,
+    "explicacion": "Los riesgos críticos/materiales en izaje y conducción incluyen caída de objetos, volcamiento por sobrecarga o mal apoyo, electrocución y accidentes de tránsito/atropello."
+  },
+  {
+    "id": 102013,
+    "ref": "practica_13",
+    "categoria": "Levante Complejo y Riesgos",
+    "pregunta": "Durante el traslado por carretera o camino minero, ¿cómo debe ir la pluma articulada del camión?",
+    "opciones": [
+      "a) Extendida hacia atrás para equilibrar",
+      "b) Completamente plegada y asegurada en su posición de transporte, con la toma de fuerza (PTO) desacoplada",
+      "c) Levantada a 45° para mejor visibilidad",
+      "d) Con una carga ligera colgada en el gancho"
+    ],
+    "correcta": 1,
+    "explicacion": "Para conducir, la pluma debe ir plegada, asegurada con su traba mecánica, los estabilizadores retraídos y con sus seguros, y la PTO desacoplada."
+  },
+  {
+    "id": 102014,
+    "ref": "practica_14",
+    "categoria": "Levante Complejo y Riesgos",
+    "pregunta": "Si la pluma del camión se acerca accidentalmente a una línea eléctrica energizada, ¿qué medida de seguridad aplica?",
+    "opciones": [
+      "a) Tocar el camión desde afuera para ver si tiene corriente",
+      "b) Mantener distancia mínima de seguridad; si ocurre contacto, permanecer dentro de la cabina y alejar a todo el personal del perímetro",
+      "c) Bajar inmediatamente por la escalera pisando el suelo",
+      "d) Tirar una cuerda húmeda para retirar el cable"
+    ],
+    "correcta": 1,
+    "explicacion": "Ante contacto eléctrico, el operador debe permanecer en la cabina (jaula de Faraday) hasta que la línea sea desenergizada, evitando tocar chasis y suelo simultáneamente."
+  },
+  {
+    "id": 102015,
+    "ref": "practica_15",
+    "categoria": "Operación y Pre-uso",
+    "pregunta": "En la inspección pre-operacional del camión pluma, si detecta una fuga de aceite hidráulico en un cilindro principal o una fisura en el gancho, ¿qué debe hacer?",
+    "opciones": [
+      "a) Operar igual pero más lento",
+      "b) Poner un paño en la fuga y continuar",
+      "c) Dejar el equipo fuera de servicio, etiquetar/reportar la falla y no realizar maniobras",
+      "d) Pintar sobre la fisura del gancho"
+    ],
+    "correcta": 2,
+    "explicacion": "Las fallas críticas en el sistema hidráulico o accesorios de izaje obligan a detener el equipo y reportarlo hasta su reparación y verificación."
   }
 ]
