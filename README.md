@@ -22,3 +22,5 @@ https://izajepro2-glitch.github.io/ceim-izaje-app/
 ​index.html — Aplicación completa (HTML, CSS y JavaScript).
 ​manifest.json — Configuración de instalación PWA.
 ​sw.js — Caché offline (ceim-izaje-v2) para uso sin señal en faena.
+
+Espero que les sirva.
