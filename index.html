@@ -364,239 +364,78 @@ git push -u origin main</pre>
 
 <script>
 const DEFAULT_Q = [
-  { id:1, mod:"norma", src:"MEL V8", q:"¿Quién es el único facultado para firmar un Plan de Izaje Complejo?", opts:["El Rigger Nivel 1","El operador del equipo","El supervisor de la superintendencia de operaciones de levante","El prevencionista de turno"], ans:2, exp:"En izajes complejos el SPoA / supervisor de la superintendencia es el único facultado para validar y firmar." },
-  { id:2, mod:"norma", src:"DS 132 / MEL", q:"¿Por cuánto tiempo mínimo deben mantenerse archivados el Libro de Registro y Bitácora?", opts:["3 meses","6 meses","Al menos 1 año","5 años"], ans:2, exp:"Responsabilidad de supervisión: auditar y mantener archivados los registros al menos durante un año." },
-  { id:3, mod:"electrica", src:"Tabla 2 HSEC / Captura", q:"Distancia mínima de acercamiento para 110.000 a 220.000 voltios según Tabla 2 HSEC:", opts:["3.7 m","4.5 m","5.8 m (580 cm)","6.1 m"], ans:2, exp:"Tabla 2 HSEC: ≤50 kV = 3.7 m; 50–110 kV = 4.5 m; 110–220 kV = 5.8 m (580 cm)." },
-  { id:4, mod:"accesorios", src:"Manual / MEL V8", q:"Factor de diseño y uso correcto de la cadena Grado 70:", opts:["4:1, aprobada para izaje","Solo amarre/transporte, no diseñada para izaje","5:1, uso en grúas puente","7:1, norma europea"], ans:1, exp:"Grado 70 es cadena de amarre en carretera; para izaje se usan G80, G100 o G120 (ISO 4:1)." },
-  { id:5, mod:"accesorios", src:"Manual / MEL V8", q:"Reducción de capacidad de un grillete con carga lateral a 45° y 90°:", opts:["80% y 50%","70% y 50%","70% y 25%","50% y 30%"], ans:1, exp:"0° = 100%, 45° = 70%, 90° = 50% de capacidad ajustada." },
-  { id:6, mod:"calculo", src:"MEL V8", q:"Si el peso bruto es 2.500 kg y la capacidad nominal es 4.000 kg, ¿cuál es el % de utilización?", opts:["50%","62.5%","75%","80%"], ans:1, exp:"(2500 / 4000) × 100 = 62.5%." },
-  { id:7, mod:"operacion", src:"MEL V8", q:"Viento límite en que se prohíben maniobras con jaula/canastillo en intemperie:", opts:["≥ 25 km/h","≥ 35 km/h","≥ 45 km/h","≥ 50 km/h"], ans:0, exp:"General: ≥ 35 km/h prohibido; con canastillo/jaula en intemperie: ≥ 25 km/h." },
-  { id:8, mod:"operacion", src:"MEL V8", q:"¿En cuál de estos casos es obligatorio dinamómetro o celda de carga?", opts:["Carga con certificado vigente","Peso desconocido o CG incierto","Izaje rutinario de pallet","Traslado de conos"], ans:1, exp:"Control FEL: peso desconocido, CG desconocido, carga dinámica/inesperada o empotrada." }
-];
-
-const COMPLEX_CRITERIA = [
-  "Carga al 90% o más de la configuración",
-  "Carga oscila o está fuera de la vista del operador",
-  "Operación en tándem",
-  "Arcos de operación traslapados",
-  "Condiciones climáticas adversas",
-  "Sobre plantas o procesos desprotegidos",
-  "Arreglos o aparejos especiales",
-  "Izaje de personal (jaula/canastillo)",
-  "Materiales peligrosos o explosivos",
-  "Cargas sumergidas",
-  "Centro de gravedad puede cambiar",
-  "Cerca de líneas eléctricas",
-  "Espacios confinados",
-  "Grúas flotantes",
-  "Estabilizadores al 50%",
-  "Carga mayor a 40 toneladas"
-];
-
-let state = JSON.parse(localStorage.getItem("ceim_state_v1") || "null") || {
-  customQ: [],
-  answered: {},
-  orderOffset: 0
-};
-
-function saveState(){ localStorage.setItem("ceim_state_v1", JSON.stringify(state)); }
-function allQuestions(){ return [...DEFAULT_Q, ...state.customQ]; }
-
-function switchSec(btn){
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-  document.getElementById(btn.dataset.sec).classList.add("active");
-  btn.classList.add("active");
-}
-
-function updateScorePill(){
-  const qs = allQuestions();
-  const entries = Object.values(state.answered);
-  const ok = entries.filter(x => x.ok).length;
-  document.getElementById("scorePill").textContent = `${ok} / ${entries.length} aciertos`;
-  document.getElementById("kpiTotal").textContent = qs.length;
-  document.getElementById("kpiAnswered").textContent = entries.length;
-  document.getElementById("kpiAcc").textContent = entries.length ? Math.round(ok/entries.length*100) + "%" : "0%";
-}
-
-function renderQuiz(){
-  const mod = document.getElementById("filterMod").value;
-  const mode = document.getElementById("quizMode").value;
-  let qs = allQuestions().filter(q => mod === "all" || q.mod === mod);
-  if (state.orderOffset % 2 === 1) qs = [...qs].reverse();
-
-  const box = document.getElementById("quizBox");
-  if (!qs.length){ box.innerHTML = "<p class='muted'>Sin preguntas en este módulo.</p>"; return; }
-
-  box.innerHTML = qs.map((q, idx) => {
-    const rec = state.answered[q.id];
-    const optsHtml = q.opts.map((o, i) => {
-      let cls = "opt-btn";
-      if (rec && (mode === "study" || rec.revealed)){
-        if (i === q.ans) cls += " correct";
-        else if (i === rec.pick && !rec.ok) cls += " wrong";
-      }
-      return `<button class="${cls}" onclick="pickAns(${q.id}, ${i})">${String.fromCharCode(65+i)}) ${o}</button>`;
-    }).join("");
-    const fb = rec && (mode === "study" || rec.revealed)
-      ? `<div class="feedback"><strong>${rec.ok ? "Correcto" : "Revisar"}</strong> (${q.src}): ${q.exp}</div>` : "";
-    return `<div class="q-item"><div class="muted">Pregunta ${idx+1} · ${q.mod.toUpperCase()} · ${q.src}</div><p><strong>${q.q}</strong></p>${optsHtml}${fb}</div>`;
-  }).join("") + (mode === "exam" ? `<button onclick="revealExam()">Ver corrección de examen</button>` : "");
-
-  renderCustomList();
-  updateScorePill();
-}
-
-function pickAns(qid, i){
-  const q = allQuestions().find(x => x.id === qid);
-  const mode = document.getElementById("quizMode").value;
-  state.answered[qid] = { pick: i, ok: i === q.ans, revealed: mode === "study" };
-  saveState();
-  renderQuiz();
-}
-
-function revealExam(){
-  Object.keys(state.answered).forEach(k => state.answered[k].revealed = true);
-  saveState();
-  renderQuiz();
-}
-
-function shuffleQuestions(){ state.orderOffset++; renderQuiz(); }
-function resetProgress(){ state.answered = {}; saveState(); renderQuiz(); }
-
-function addQuestion(){
-  const q = document.getElementById("newQ").value.trim();
-  const opts = [0,1,2,3].map(i => document.getElementById("opt"+i).value.trim());
-  if (!q || opts.some(o => !o)) return alert("Completa pregunta y 4 opciones.");
-  state.customQ.push({
-    id: Date.now(),
-    mod: document.getElementById("newMod").value,
-    src: document.getElementById("newSrc").value.trim() || "Propuesta usuario",
-    q, opts,
-    ans: Number(document.getElementById("newAns").value),
-    exp: document.getElementById("newExp").value.trim() || "Agregada por el usuario."
-  });
-  saveState();
-  ["newQ","opt0","opt1","opt2","opt3","newExp"].forEach(id => document.getElementById(id).value = "");
-  renderQuiz();
-}
-
-function renderCustomList(){
-  const el = document.getElementById("customList");
-  if (!state.customQ.length){ el.innerHTML = ""; return; }
-  el.innerHTML = "<strong>Preguntas agregadas:</strong>" + state.customQ.map(q =>
-    `<div class="muted" style="margin-top:4px">• ${q.q} <a href="#" onclick="delCustom(${q.id});return false;" style="color:#fca5a5">borrar</a></div>`
-  ).join("");
-}
-
-function delCustom(id){
-  state.customQ = state.customQ.filter(q => q.id !== id);
-  delete state.answered[id];
-  saveState();
-  renderQuiz();
-}
-
-function exportBank(){
-  const blob = new Blob([JSON.stringify(allQuestions(), null, 2)], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "banco_preguntas_ceim.json";
-  a.click();
-}
-
-function calcMass(){
-  const type = document.getElementById("geoType").value;
-  const rho = Number(document.getElementById("matDensity").value);
-  const L = Number(document.getElementById("cL").value) || 0;
-  const D = Number(document.getElementById("cD").value) || 0;
-  const e = Number(document.getElementById("cE").value) || 0;
-  const acc = Number(document.getElementById("cAcc").value) || 0;
-  const cap = Number(document.getElementById("cCap").value) || 1;
-
-  let vol = 0;
-  if (type === "box") vol = L * D * e;
-  else if (type === "cyl") vol = Math.PI * Math.pow(D/2, 2) * L;
-  else vol = Math.PI * e * Math.max(0, D - e) * L;
-
-  const mass = vol * rho * 1000;
-  const gross = mass + acc;
-  const pct = (gross / cap) * 100;
-
-  document.getElementById("outVol").textContent = vol.toFixed(4) + " m³";
-  document.getElementById("outMass").textContent = Math.round(mass) + " kg";
-  document.getElementById("outGross").textContent = Math.round(gross) + " kg";
-  document.getElementById("outPct").textContent = pct.toFixed(1) + "%";
-
-  const alertBox = document.getElementById("capAlert");
-  alertBox.style.display = "block";
-  if (pct > 100) alertBox.innerHTML = `<span class="badge b-err">SOBRECARGA</span> Supera capacidad nominal.`;
-  else if (pct >= 90) alertBox.innerHTML = `<span class="badge b-warn">COMPLEJO ≥90%</span> Requiere validación de izaje complejo.`;
-  else alertBox.innerHTML = `<span class="badge b-ok">DENTRO DE RANGO</span> Utiliza ${pct.toFixed(1)}% de capacidad.`;
-}
-
-function calcSling(){
-  const L = Number(document.getElementById("sL").value) || 1;
-  const H = Math.min(L, Number(document.getElementById("sH").value) || 0.1);
-  const N = Math.max(1, Number(document.getElementById("sN").value) || 1);
-  const shWll = Number(document.getElementById("shWll").value) || 0;
-  const shK = Number(document.getElementById("shAng").value) || 1;
-  const gross = Number(document.getElementById("outGross").textContent.replace(/\D/g,"")) || 1000;
-
-  const fa = L / H;
-  const ang = Math.round(Math.asin(Math.min(1, H/L)) * 180 / Math.PI);
-  const ten = (gross * fa) / N;
-
-  document.getElementById("outFa").textContent = fa.toFixed(3);
-  document.getElementById("outAng").textContent = ang + "°";
-  document.getElementById("outTen").textContent = Math.round(ten) + " kg";
-  document.getElementById("outSh").textContent = Math.round(shWll * shK) + " kg";
-}
-
-function calcConv(){
-  const v = Number(document.getElementById("convVal").value) || 0;
-  const u = document.getElementById("convUnit").value;
-  const map = {
-    in_m: [0.0254, "m"], ft_m: [0.3048, "m"], ms_kmh: [3.6, "km/h"],
-    st_kg: [907.18, "kg"], lb_kg: [0.4535, "kg"]
-  };
-  const [f, unit] = map[u];
-  document.getElementById("convOut").textContent = `${v} → ${(v*f).toFixed(4)} ${unit}`;
-}
-
-function initComplexChecks(){
-  document.getElementById("complexChecks").innerHTML = COMPLEX_CRITERIA.map((c,i) =>
-    `<div class="check-item"><input type="checkbox" id="cc${i}" onchange="evalPlan()"> <label for="cc${i}" style="flex-direction:row;color:var(--text)">${i+1}. ${c}</label></div>`
-  ).join("");
-  evalPlan();
-}
-
-function evalPlan(){
-  const wind = Number(document.getElementById("windVal").value) || 0;
-  const op = document.getElementById("opType").value;
-  const pct = Number(document.getElementById("pctVal").value) || 0;
-  const ton = Number(document.getElementById("tonVal").value) || 0;
-  const limit = op === "cage" ? 25 : 35;
-
-  const checked = COMPLEX_CRITERIA.filter((_,i) => document.getElementById("cc"+i)?.checked).length;
-  const autoComplex = pct >= 90 || ton > 40;
-  const isComplex = checked > 0 || autoComplex;
-
-  let msgs = [];
-  if (wind >= limit) msgs.push(`<span class="badge b-err">DETENER</span> Viento ≥ ${limit} km/h.`);
-  else msgs.push(`<span class="badge b-ok">VIENTO OK</span> ${wind} / ${limit} km/h.`);
-
-  if (isComplex) msgs.push(`<span class="badge b-warn">IZAJE COMPLEJO</span> Requiere firma única del Supervisor/SPoA y carpeta completa.`);
-  else msgs.push(`<span class="badge b-ok">NO COMPLEJO</span> Plan general estándar.`);
-
-  document.getElementById("planVerdict").innerHTML = msgs.join(" ");
-}
-
-// Service Worker inline-safe registration hint
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
-}
-
-calcMass(); calcSling(); calcConv(); initComplexChecks(); renderQuiz();
-</script>
-</body>
-</html>
+  {
+    "id": 1,
+    "mod": "norma",
+    "src": "MEL V8",
+    "q": "¿Quién es el único facultado para firmar un Plan de Izaje Complejo?",
+    "opts": [
+      "El Rigger Nivel 1",
+      "El operador del equipo",
+      "El supervisor de la superintendencia de operaciones de levante",
+      "El prevencionista de turno"
+    ],
+    "ans": 2,
+    "exp": "En izajes complejos el SPoA / supervisor de la superintendencia es el único facultado para validar y firmar."
+  },
+  {
+    "id": 2,
+    "mod": "norma",
+    "src": "DS 132 / MEL",
+    "q": "¿Por cuánto tiempo mínimo deben mantenerse archivados el Libro de Registro y Bitácora?",
+    "opts": [
+      "3 meses",
+      "6 meses",
+      "Al menos 1 año",
+      "5 años"
+    ],
+    "ans": 2,
+    "exp": "Responsabilidad de supervisión: auditar y mantener archivados los registros al menos durante un año."
+  },
+  {
+    "id": 3,
+    "mod": "electrica",
+    "src": "Tabla 2 HSEC / Captura",
+    "q": "Distancia mínima de acercamiento para 110.000 a 220.000 voltios según Tabla 2 HSEC:",
+    "opts": [
+      "3.7 m",
+      "4.5 m",
+      "5.8 m (580 cm)",
+      "6.1 m"
+    ],
+    "ans": 2,
+    "exp": "Tabla 2 HSEC: ≤50 kV = 3.7 m; 50–110 kV = 4.5 m; 110–220 kV = 5.8 m (580 cm)."
+  },
+  {
+    "id": 4,
+    "mod": "accesorios",
+    "src": "Manual / MEL V8",
+    "q": "Factor de diseño y uso correcto de la cadena Grado 70:",
+    "opts": [
+      "4:1, aprobada para izaje",
+      "Solo amarre/transporte, no diseñada para izaje",
+      "5:1, uso en grúas puente",
+      "7:1, norma europea"
+    ],
+    "ans": 1,
+    "exp": "Grado 70 es cadena de amarre en carretera; para izaje se usan G80, G100 o G120 (ISO 4:1)."
+  },
+  {
+    "id": 5,
+    "mod": "accesorios",
+    "src": "Manual / MEL V8",
+    "q": "Reducción de capacidad de un grillete con carga lateral a 45° y 90°:",
+    "opts": [
+      "80% y 50%",
+      "70% y 50%",
+      "70% y 25%",
+      "50% y 30%"
+    ],
+    "ans": 1,
+    "exp": "0° = 100%, 45° = 70%, 90° = 50% de capacidad ajustada."
+  },
+  {
+    "id": 6,
+    "mod": "calculo",
+    "src": "MEL V8",
+    "q": "Si el peso bruto
