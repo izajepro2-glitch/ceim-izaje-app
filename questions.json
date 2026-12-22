@@ -1,0 +1,5 @@
+cd ceim-izaje-app
+git status
+git add index.html questions.json sw.js
+git commit -m "Separa banco a questions.json y sube cache a v3"
+git push origin main
