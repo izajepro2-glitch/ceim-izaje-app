@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Simulador CEIM — Camión Pluma Articulado 2</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #f8fafc;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    h1 { font-size: 1.15rem; margin: 0; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.primary { background: var(--accent); color: #06121f; border-color: transparent; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 14px;
+    }
+    .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
+      background: #0f172a; border: 1px solid var(--border); color: var(--accent);
+    }
+    .badge.warn { color: var(--warn); border-color: #78350f; }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin: 6px 0 14px; }
+    .fig-box {
+      margin: 0 0 14px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .fig-box svg { width: 100%; max-width: 360px; height: auto; display: inline-block; }
+    .fig-caption { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      text-align: left; padding: 11px 13px; border-radius: 10px;
+      background: #0b1324; border: 1px solid var(--border);
+    }
+    .opt.ok { border-color: var(--ok); background: rgba(34,197,94,.12); }
+    .opt.bad { border-color: var(--bad); background: rgba(239,68,68,.12); }
+    .exp {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: #0b1324; border-left: 3px solid var(--accent); font-size: 0.92rem;
+    }
+    .footer-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    .score { font-size: 1.25rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Simulador CEIM — Camión Pluma Articulado 2</h1>
+        <div class="sub" id="status">Cargando banco de preguntas...</div>
+      </div>
+      <div class="bar">
+        <button id="btnShuffle">Mezclar</button>
+        <button id="btnReset">Reiniciar</button>
+      </div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <script>
+    const FIGS = {
+      "estop": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parada de emergencia">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="130" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M114 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M114 58 L38 58" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M146 58 L222 58" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="32" cy="58" rx="10" ry="7" fill="#f8fafc"/>
+      <ellipse cx="228" cy="58" rx="10" ry="7" fill="#f8fafc"/>
+      <path d="M24 38 L46 38 M214 38 L236 38" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Ambos brazos extendidos · Palmas abajo</text>
+    </svg>`,
+      "lower_boom": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bajar pluma">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="115" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M99 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M131 58 L205 58" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="212" cy="58" r="9" fill="#f8fafc"/>
+      <path d="M212 67 L212 96" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M204 88 L212 98 L220 88" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Brazo extendido · Pulgar hacia abajo</text>
+    </svg>`,
+      "aux_hook": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gancho auxiliar">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="115" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M99 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M131 62 L185 74" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M104 64 L165 44" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M168 35 L182 49" stroke="#f59e0b" stroke-width="3"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Golpe con un brazo sobre el otro</text>
+    </svg>`,
+      "swing": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giro en dirección de la mano">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="105" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M89 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M121 58 L215 58" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M214 58 L230 58" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+      <path d="M196 36 A26 26 0 0 1 224 44" fill="none" stroke="#22c55e" stroke-width="3.5"/>
+      <polygon points="227,46 218,46 223,38" fill="#22c55e"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Brazo extendido · Apunta el giro</text>
+    </svg>`,
+      "main_hook": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gancho principal">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="130" cy="36" r="11" fill="#e2e8f0"/>
+      <path d="M114 54 h32 v40 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M146 62 L164 40 L136 22" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="132" cy="21" r="7" fill="#f8fafc"/>
+      <path d="M122 11 L142 11" stroke="#38bdf8" stroke-width="3"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Puño sobre la cabeza · Gancho principal</text>
+    </svg>`,
+      "retract": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retraer pluma">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="130" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M114 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M114 58 L88 58 L96 72" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M146 58 L172 58 L164 72" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M104 72 L156 72" stroke="#f59e0b" stroke-width="3"/>
+      <polygon points="130,77 124,67 136,67" fill="#f59e0b"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Puños hacia adentro / pecho</text>
+    </svg>`,
+      "stop": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detener movimiento">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="110" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M94 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M126 58 L196 58" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <rect x="194" y="45" width="10" height="26" rx="4" fill="#f8fafc"/>
+      <path d="M214 44 L214 72" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Brazo extendido · Palma abierta</text>
+    </svg>`,
+      "boom_up": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Subir pluma">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="115" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M99 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M131 58 L205 58" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="212" cy="58" r="9" fill="#f8fafc"/>
+      <path d="M212 48 L212 18" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M204 26 L212 16 L220 26" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Brazo extendido · Pulgar arriba</text>
+    </svg>`,
+      "hoist_slow": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Subir lentamente el gancho">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="115" cy="30" r="11" fill="#e2e8f0"/>
+      <path d="M99 48 h32 v44 h-32z" fill="#1e293b" stroke="#94a3b8"/>
+      <path d="M131 58 L178 46" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="184" cy="44" r="8" fill="#f8fafc"/>
+      <path d="M210 74 L210 34" stroke="#22c55e" stroke-width="4" stroke-dasharray="5 4"/>
+      <path d="M203 42 L210 32 L217 42" fill="none" stroke="#22c55e" stroke-width="3.5"/>
+      <text x="130" y="126" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Pulgar arriba · Movimiento lento</text>
+    </svg>`,
+      "u_hitch": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enganche en U">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <circle cx="130" cy="24" r="10" fill="none" stroke="#38bdf8" stroke-width="4"/>
+      <path d="M130 34 L62 84 Q62 106 130 106 Q198 106 198 84 L130 34" fill="none" stroke="#f59e0b" stroke-width="5"/>
+      <line x1="62" y1="84" x2="198" y2="84" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="130" y="128" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Enganche en U / Canasto · Ángulo</text>
+    </svg>`,
+      "cg_block": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloque aluminio CG">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <polygon points="50,96 125,96 125,64 175,64 175,96 210,96 210,108 50,108" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="130" cy="86" r="6" fill="#ef4444"/>
+      <text x="130" y="34" fill="#cbd5e1" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Bloque Al (2,7 t/m³) · Centro de Gravedad</text>
+      <text x="130" y="128" fill="#94a3b8" font-size="10.5" font-family="system-ui,sans-serif" text-anchor="middle">Verificar cotas del plano original</text>
+    </svg>`,
+      "sling_len": `<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Largo de eslinga 60 grados">
+      <rect width="260" height="140" rx="10" fill="#0b1324" stroke="#334155"/>
+      <line x1="130" y1="16" x2="130" y2="34" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="130" y1="34" x2="72" y2="78" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="130" y1="34" x2="188" y2="78" stroke="#f59e0b" stroke-width="3.5"/>
+      <rect x="65" y="78" width="130" height="28" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+      <text x="130" y="96" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif" text-anchor="middle">Carga · 60°</text>
+      <text x="130" y="128" fill="#94a3b8" font-size="10.5" font-family="system-ui,sans-serif" text-anchor="middle">Eslingas en ángulo · Validar croquis</text>
+    </svg>`
+    };
+
+    const DEFAULT_Q = [
+      { id: "101640", src: "101640.jpg", fig: "estop", q: "SEÑALES MANUALES UNIVERSALES: parada de emergencia (ambos brazos extendidos a los lados).", opts: ["a) Parada de emergencia", "b) Utilizar gancho principal", "c) Retraer Pluma", "d) Guardar y asegurar todo"], ans: "a", exp: "Parada de emergencia corresponde a señal de detención inmediata." },
+      { id: "101639", src: "101639.jpg", q: "¿Qué reseñas debe tener una eslinga sintética?", opts: ["a) Longitud", "b) N° de capas", "c) Capacidad de carga", "d) Ancho", "e) Factor de diseño", "f) Todas las anteriores"], ans: "f", exp: "Debe identificar longitud, capas, capacidad, ancho y factor de diseño." },
+      { id: "101638", src: "101638.jpg", fig: "lower_boom", q: "SEÑALES MANUALES UNIVERSALES: brazo extendido con pulgar hacia abajo.", opts: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], ans: "b", exp: "Pulgar hacia abajo indica bajar." },
+      { id: "101637", src: "101637.jpg", q: "¿Quién utiliza o emplea el Instructivo de Seguridad de los Riesgos Materiales?", opts: ["a) El Supervisor", "b) El Rigger", "c) El Administrador", "d) El Gerente", "e) El Prevencionista", "f) El Operador"], ans: "f", exp: "Aplicación directa en terreno por el operador." },
+      { id: "101641", src: "101641.jpg", q: "¿Qué significa que un camión tenga ABS?", opts: ["a) Norma europea de hidrocarburos", "b) Control de tracción", "c) Suspensión de estabilidad", "d) Sistema de frenos asistido electrónicamente, evitando bloqueo de ruedas", "e) Inyección de combustible", "f) Sólo b y d"], ans: "d", exp: "ABS evita el bloqueo de ruedas en frenadas de emergencia." },
+      { id: "101636", src: "101636.jpg", review: true, q: "Precauciones al posicionar la pluma en suelo mal compactado (1-5).", opts: ["a) 1 y 2", "b) 1,3", "c) 1,2 y 5", "d) 1,2,3,4", "e) 2,3,4,5"], ans: "d", exp: "Revisar criterio de pauta: la afirmación 2 (neumáticos tocando suelo) y 5 (estabilizadores a media capacidad) son trampas frecuentes en izaje." },
+      { id: "101635", src: "101635.jpg", fig: "cg_block", review: true, q: "Bloque de aluminio (2,7 ton/m³): calcular centro de gravedad compuesto.", opts: ["a) CG= 200 M", "b) CG= 1,9 M", "c) CG= 1,39 M", "d) CG= 1200 Cm"], ans: "c", exp: "Marcada en captura; verificar cotas del croquis original antes de dar por cerrada." },
+      { id: "101634", src: "101634.jpg", fig: "u_hitch", q: "En un enganche en 'U', marque la tabla correcta.", opts: ["a) 90°=200% 60°=86,6% 45°=70,7% 30°=100%", "b) 90°=100% 60°=86,6% 45°=70,7% 30°=50%", "c) 90°=150% 60°=96,6% 45°=80,7% 30°=7000%", "d) 90°=200% 60°=173,2% 45°=141,4% 30°=100%"], ans: "d", exp: "Factores de carga en canasto/U según ángulo." },
+      { id: "101633", src: "101633.jpg", fig: "aux_hook", q: "SEÑALES MANUALES UNIVERSALES: señal de gancho auxiliar.", opts: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], ans: "d", exp: "Golpe/toque indicando uso de gancho auxiliar." },
+      { id: "101632", src: "101632.jpg", q: "¿Qué es un levante complejo? Seleccione combinación.", opts: ["a) 1 y 2", "b) 1,3", "c) 1,2,3,4", "d) 1,3,4,5", "e) 2,3,4,5", "f) 6"], ans: "d", exp: "≥90% capacidad, materiales peligrosos/explosivos, aparejos no rutinarios, personal." },
+      { id: "101630", src: "101630.jpg", q: 'Peso de tubería: Ø ext 22", espesor 4 mm, 7,85 ton/m³, largo 6 m.', opts: ["a) 4,4 Ton", "b) 3,4 Ton", "c) 2,400 Kg", "d) 328 kg"], ans: "d", exp: "Masa aproximada de ~327–328 kg." },
+      { id: "101631", src: "101631.jpg", fig: "swing", q: "SEÑALES MANUALES: brazo extendido apuntando hacia un lado.", opts: ["a) Detener movimiento", "b) Extender Pluma", "c) Sacar estabilizadores", "d) Giro en dirección de la mano", "e) Parada de emergencia"], ans: "d", exp: "Indica girar en la dirección que señala la mano." },
+      { id: "101629", src: "101629.jpg", fig: "main_hook", q: "SEÑALES MANUALES: mano sobre/golpeando la cabeza.", opts: ["a) Parada de emergencia", "b) Utilizar gancho principal", "c) Retraer Pluma", "d) Guardar y asegurar todo"], ans: "b", exp: "Indica usar el gancho principal." },
+      { id: "101628", src: "101628.jpg", q: "¿Cuál es la forma correcta de subir o descender de la cabina del camión?", opts: ["a) De costado con ambas manos", "b) Sin regla fija", "c) Dos puntos de apoyo", "d) De frente considerando 3 puntos de apoyo", "e) De espalda apoyándose en pasamanos"], ans: "d", exp: "Regla de 3 puntos de apoyo orientada hacia el equipo." },
+      { id: "101627", src: "101627.jpg", q: "En operaciones de izaje cercanas a taludes, ¿qué consideraciones tomar?", opts: ["a) Área de uso habitual", "b) Plan de izaje firmado", "c) Estabilidad no crítica", "c2) Al menos 4 m del borde", "d) Todas las anteriores"], ans: "d", exp: "Evaluación de terreno, plan firmado y distancia segura." },
+      { id: "101625", src: "101625.jpg", fig: "sling_len", review: true, q: "Calcular largo de eslinga (60°).", opts: ["a) L eslinga= 3,9 M", "b) L eslinga= 3 M", "c) L eslinga= 3,6 M", "d) L eslinga= 3,5 M;"], ans: "c", exp: "Marcada en captura; validar geometría del croquis antes de fijar como definitiva." },
+      { id: "101624", src: "101624.jpg", fig: "retract", q: "SEÑALES MANUALES: retraer pluma.", opts: ["a) Parada de emergencia", "b) Utilizar gancho principal", "c) Retraer Pluma", "d) Guardar y asegurar todo"], ans: "c", exp: "Señal correspondiente a retraer." },
+      { id: "101623", src: "101623.jpg", q: "Inspección de eslinga sintética: ¿qué consideraciones tener en cuenta?", opts: ["a) Quemaduras químicas/térmicas", "b) Cortes/costuras dañadas", "c) Etiqueta, placa, código y color del mes", "d) Sólo a y b", "e) Todas las anteriores"], ans: "e", exp: "Revisión integral física y documental." },
+      { id: "101622", src: "101622.jpg", q: "Distancia mínima para izajes cerca de líneas eléctricas (110 kV a 220 kV).", opts: ["a) 279 cm.", "b) 315 cm.", "c) 580 cm.", "d) 210 cm.", "e) Ninguna de las anteriores"], ans: "c", exp: "580 cm (5,8 m) según tabla de referencia de la prueba." },
+      { id: "101620", src: "101620.jpg", q: "Riesgos Materiales asociados a levante/izaje y conducción.", opts: ["a) 1 y 2", "b) 2 y 4", "c) 1,2,3", "d) 1,3,4", "e) 5 (Todas las anteriores)", "f) 6"], ans: "e", exp: "Incluye energía eléctrica, maniobras, altura y ruta." },
+      { id: "101621", src: "101621.jpg", q: "¿Cuál de las siguientes afirmaciones sobre el CIS es Falsa?", opts: ["a) Control de riesgos en terreno", "b) El CIS es llenada por el Supervisor", "c) Todo el equipo participa", "d) Se rehace si cambia la tarea", "e) Antes, durante y después", "f) Ninguna"], ans: "b", exp: "El CIS es participativo en terreno, no exclusivo del supervisor." },
+      { id: "101619", src: "101619.jpg", q: "Las eslingas que se emplean en labores de izajes son, entre otras:", opts: ["a) Cables de aleación, fibra natural, cadenas", "b) Acero, cadena, piolas aceradas", "c) Cables de acero, sintéticas, fibra natural", "d) Cable, sintéticas, polietileno", "e) Eslingas sintéticas, Eslingas de cable, Eslingas de cadena", "f) Ninguna"], ans: "e", exp: "Tipos principales en izaje." },
+      { id: "101617", src: "101617.jpg", q: "¿Bajo qué condiciones está permitido ir montado sobre el gancho de la pluma?", opts: ["a) Casos aislados con planificación", "b) Acceso más rápido", "c) Con medidas de seguridad", "d) Nunca está permitido realizar esta labor", "e) Con autorización de jefatura"], ans: "d", exp: "Prohibición absoluta de transporte de personas en el gancho." },
+      { id: "101616", src: "101616.jpg", fig: "stop", q: "SEÑALES MANUALES: detener el movimiento.", opts: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], ans: "c", exp: "Detención del movimiento en curso." },
+      { id: "101615", src: "101615.jpg", q: "¿Cuál es la posición correcta del gancho con la carga?", opts: ["a) Sobre la carga", "b) Al costado", "c) En el eje vertical del centro de gravedad de la carga", "d) Horizontal", "e) A 60°", "f) Cables horizontales"], ans: "c", exp: "Alineación vertical sobre el CG evita péndulo y tiro sesgado." },
+      { id: "101614", src: "101614.jpg", q: "La función del turbocompresor es:", opts: ["a) Enfriar aceite", "b) Controlar inyección", "c) Cortar combustible", "d) Enviar mayor cantidad de aire a los cilindros para aumentar potencia", "e) Cargar frenos", "f) Todas"], ans: "d", exp: "Sobrealimenta el motor con mayor masa de aire." },
+      { id: "101613", src: "101613.jpg", fig: "boom_up", q: "SEÑALES MANUALES: subir pluma.", opts: ["a) Subir pluma y bajar carga", "b) Subir gancho principal", "c) Subir pluma y mantener carga", "d) Enrollar carrete principal", "e) Subir pluma"], ans: "e", exp: "Señal de elevación de pluma." },
+      { id: "101612", src: "101612.jpg", fig: "hoist_slow", q: "SEÑALES MANUALES: subir lentamente el gancho.", opts: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], ans: "a", exp: "Movimiento lento de izaje del gancho." },
+      { id: "101609", src: "101609.jpg", q: "¿Qué es un Riesgo Material?", opts: ["a) Daños a equipos/instalaciones", "b) Lesiones leves", "c) Todo riesgo que provoca una o más fatalidades", "d) Desvinculación", "e) Ninguna"], ans: "c", exp: "Definición HSEC de riesgo material." },
+      { id: "101611", src: "101611.jpg", q: "La pluma articulada no está diseñada para:", opts: ["a) Levantar la carga", "b) Arrastrar la carga previo a izar", "c) Mantener carga suspendida", "d) Izar en el CG", "e) Todas"], ans: "b", exp: "No debe usarse para arrastrar cargas." }
+    ];
+
+    let deck = [...DEFAULT_Q];
+    let idx = 0;
+    const answers = {};
+
+    const app = document.getElementById("app");
+    const statusEl = document.getElementById("status");
+
+    window.addEventListener("error", (e) => {
+      if (statusEl) statusEl.textContent = "Error JS: " + e.message;
+    });
+
+    function renderFig(item) {
+      if (!item.fig || !FIGS[item.fig]) return "";
+      return `
+        <div class="fig-box">
+          ${FIGS[item.fig]}
+          <div class="fig-caption">Esquema de referencia (${item.src})</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const total = deck.length;
+      const answeredCount = Object.keys(answers).length;
+      const correctCount = deck.filter(q => answers[q.id] === q.ans).length;
+      statusEl.textContent = `Pregunta ${idx + 1}/${total} · Respondidas ${answeredCount}/${total} · Correctas ${correctCount}`;
+
+      const item = deck[idx];
+      const picked = answers[item.id];
+
+      app.innerHTML = `
+        <section class="card">
+          <div class="meta">
+            <span>
+              <span class="badge">ID ${item.id}</span>
+              ${item.review ? '<span class="badge warn">REVISAR</span>' : ""}
+            </span>
+            <span>Ref: ${item.src}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          ${renderFig(item)}
+          <div class="opts">
+            ${item.opts.map(opt => {
+              const letter = opt.trim().charAt(0).toLowerCase();
+              let cls = "opt";
+              if (picked) {
+                if (letter === item.ans) cls += " ok";
+                else if (letter === picked) cls += " bad";
+              }
+              return `<button class="${cls}" data-letter="${letter}">${opt}</button>`;
+            }).join("")}
+          </div>
+          ${picked ? `<div class="exp"><strong>Explicación:</strong> ${item.exp}</div>` : ""}
+          <div class="footer-nav">
+            <button id="prev" ${idx === 0 ? "disabled" : ""}>Anterior</button>
+            <button id="next" class="primary">${idx === total - 1 ? "Ver resumen" : "Siguiente"}</button>
+          </div>
+        </section>
+      `;
+
+      app.querySelectorAll(".opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          answers[item.id] = btn.dataset.letter;
+          render();
+        });
+      });
+
+      document.getElementById("prev").addEventListener("click", () => {
+        if (idx > 0) { idx--; render(); }
+      });
+
+      document.getElementById("next").addEventListener("click", () => {
+        if (idx < deck.length - 1) { idx++; render(); }
+        else renderSummary();
+      });
+    }
+
+    function renderSummary() {
+      const total = deck.length;
+      const correct = deck.filter(q => answers[q.id] === q.ans).length;
+      const pct = Math.round((correct / total) * 100);
+      app.innerHTML = `
+        <section class="card">
+          <div class="score">Resultado: ${correct} / ${total} (${pct}%)</div>
+          <p class="sub">Duplicados omitidos del banco activo: 101626, 101618, 101610.</p>
+          <div class="bar">
+            <button class="primary" id="backQuiz">Volver a preguntas</button>
+          </div>
+        </section>
+      `;
+      document.getElementById("backQuiz").addEventListener("click", () => { idx = 0; render(); });
+    }
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      idx = 0;
+      render();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      deck = [...DEFAULT_Q];
+      idx = 0;
+      render();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
