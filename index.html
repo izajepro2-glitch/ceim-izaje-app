@@ -94,7 +94,7 @@
       { id: "101634", src: "101634.jpg", q: "En un enganche en 'U', marque la tabla correcta.", opts: ["a) 90°=200% 60°=86,6% 45°=70,7% 30°=100%", "b) 90°=100% 60°=86,6% 45°=70,7% 30°=50%", "c) 90°=150% 60°=96,6% 45°=80,7% 30°=7000%", "d) 90°=200% 60°=173,2% 45°=141,4% 30°=100%"], ans: "d", exp: "Factores de carga en canasto/U según ángulo." },
       { id: "101633", src: "101633.jpg", q: "SEÑALES MANUALES UNIVERSALES: señal de gancho auxiliar.", opts: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], ans: "d", exp: "Golpe/toque indicando uso de gancho auxiliar." },
       { id: "101632", src: "101632.jpg", q: "¿Qué es un levante complejo? Seleccione combinación.", opts: ["a) 1 y 2", "b) 1,3", "c) 1,2,3,4", "d) 1,3,4,5", "e) 2,3,4,5", "f) 6"], ans: "d", exp: "≥90% capacidad, materiales peligrosos/explosivos, aparejos no rutinarios, personal." },
-      { id: "101630", src: "101630.jpg", q: "Peso de tubería: Ø ext 22", espesor 4 mm, 7,85 ton/m³, largo 6 m.", opts: ["a) 4,4 Ton", "b) 3,4 Ton", "c) 2,400 Kg", "d) 328 kg"], ans: "d", exp: "Masa aproximada de ~327–328 kg." },
+      { id: "101630", src: "101630.jpg", q: 'Peso de tubería: Ø ext 22", espesor 4 mm, 7,85 ton/m³, largo 6 m.', opts: ["a) 4,4 Ton", "b) 3,4 Ton", "c) 2,400 Kg", "d) 328 kg"], ans: "d", exp: "Masa aproximada de ~327–328 kg." },
       { id: "101631", src: "101631.jpg", q: "SEÑALES MANUALES: brazo extendido apuntando hacia un lado.", opts: ["a) Detener movimiento", "b) Extender Pluma", "c) Sacar estabilizadores", "d) Giro en dirección de la mano", "e) Parada de emergencia"], ans: "d", exp: "Indica girar en la dirección que señala la mano." },
       { id: "101629", src: "101629.jpg", q: "SEÑALES MANUALES: mano sobre/golpeando la cabeza.", opts: ["a) Parada de emergencia", "b) Utilizar gancho principal", "c) Retraer Pluma", "d) Guardar y asegurar todo"], ans: "b", exp: "Indica usar el gancho principal." },
       { id: "101628", src: "101628.jpg", q: "¿Cuál es la forma correcta de subir o descender de la cabina del camión?", opts: ["a) De costado con ambas manos", "b) Sin regla fija", "c) Dos puntos de apoyo", "d) De frente considerando 3 puntos de apoyo", "e) De espalda apoyándose en pasamanos"], ans: "d", exp: "Regla de 3 puntos de apoyo orientada hacia el equipo." },
@@ -122,6 +122,10 @@
 
     const app = document.getElementById("app");
     const statusEl = document.getElementById("status");
+
+    window.addEventListener("error", (e) => {
+      if (statusEl) statusEl.textContent = "Error JS: " + e.message;
+    });
 
     function render() {
       const total = deck.length;
