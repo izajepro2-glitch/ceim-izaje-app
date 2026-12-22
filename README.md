@@ -1,26 +1,30 @@
-CEIM Izaje & Camión Pluma (PWA)
+# CEIM Izaje & Camión Pluma (PWA)
 
-​Aplicación web progresiva (PWA) interactiva para repaso de exámenes, cálculos de maniobras en terreno y validación del Plan de Izaje bajo el estándar MEL (Escondida/BHP) y Manual CEIM/PALFINGER.
+Aplicación web progresiva (PWA) pensada para repasar pruebas y criterios operativos de **camión pluma articulado** e **izaje**, combinando un banco de preguntas editable con referencias técnicas alineadas al enfoque **CEIM / PALFINGER** y lineamientos de transporte/izaje tipo **MEL (Escondida/BHP)**.
 
-​📱 Abrir e instalar en el teléfono
-​1. Abre la aplicación publicada en GitHub Pages:
-https://izajepro2-glitch.github.io/ceim-izaje-app/
+> Nota: es una herramienta de apoyo para estudio y preparación; no reemplaza inducciones, planes de izaje aprobados ni certificaciones formales en faena.
 
-​2. En Chrome (Android) o Safari (iOS), abre el menú del navegador y selecciona Agregar a pantalla de inicio (o Instalar app).
+## Qué incluye hoy
 
-​🛠️ Módulos incluidos
-​Simulador & Banco Editable (30+ preguntas): Modos Estudio y Examen, filtro por módulo, puntaje guardado localmente (localStorage), exportación a JSON y formulario para agregar tus propias preguntas.
+* **Simulador y banco editable (25 preguntas base):** modos **Estudio** y **Examen**, filtro por categoría (señales manuales ASME, cálculo de cargas, eslingas y ángulos, estabilización y terreno, levante complejo y riesgos, operación y pre-uso), puntaje acumulado en `localStorage`, exportación a JSON y formulario para agregar preguntas propias.
+* **Soporte offline (PWA):** instalación en teléfono mediante `manifest.json` y caché local con Service Worker (`ceim-izaje-v2`).
 
-​Calculadoras de Terreno: Volumen y masa (prisma, cilindro y tubería hueca), peso bruto, % de utilización, factor de ángulo (L/H), reducción de grilletes (0^\circ/45^\circ/90^\circ) y conversor de unidades.
+## Enfoque planificado / roadmap
 
-​Validador Plan MEL & Complejidad: Evaluación automática de límites de viento (carga normal vs. jaula/canastillo), los 16 criterios de izaje complejo y checklist de controles FEL + cierres perimetrales.
+* **Calculadoras de terreno:** volumen y masa (prisma, cilindro y tubería hueca), peso bruto, % de utilización, factor de ángulo ($L/H$), reducción de grilletes ($0^\circ / 45^\circ / 90^\circ$) y conversor de unidades.
+* **Validador de plan y complejidad:** apoyo para revisar límites de viento, criterios de izaje complejo y controles FEL / cierres perimetrales.
+* **Comparativa dual:** tabla rápida entre criterios de manual operativo y estándar corporativo.
+* **Base SQLite / seed (`db/`, `data/`, `scripts/`):** esquemas y scripts opcionales para depurar preguntas y marcar ítems con señales recortadas (`needs_image_review`).
 
-​Tablas & Criterios Duales: Comparativa rápida entre el Manual CEIM/PALFINGER y el estándar corporativo MEL.
+## Instalar en el teléfono
 
-​📂 Archivos del repositorio
+1. Abre `https://izajepro2-glitch.github.io/ceim-izaje-app/` en Chrome (Android) o Safari (iOS).
+2. Abre el menú del navegador y selecciona **Agregar a pantalla de inicio** o **Instalar app**.
+3. Si ya la tenías instalada antes de actualizar el Service Worker, cierra y reabre la app (o haz recarga forzada) para tomar `ceim-izaje-v2`.
 
-​index.html — Aplicación completa (HTML, CSS y JavaScript).
-​manifest.json — Configuración de instalación PWA.
-​sw.js — Caché offline (ceim-izaje-v2) para uso sin señal en faena.
+## Estructura del repositorio
 
-Espero que les sirva.
+* `index.html` — Interfaz, simulador, persistencia local, exportación y registro de preguntas.
+* `manifest.json` — Metadatos y configuración de instalación de la PWA.
+* `sw.js` — Caché offline (`ceim-izaje-v2`) y limpieza de cachés anteriores.
+* `README.md` — Documentación general del proyecto.
