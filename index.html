@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Simulador CEIM — Camión Pluma Articulado 2</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; }
     .card { max-width: 780px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 20px; }
-    .meta { font-size: 13px; color: #94a3b8; margin-bottom: 12px; }
+    .meta { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
     .opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; cursor: pointer; }
     .opt.ok { border-color: #16a34a; background: #14532d; }
     .opt.bad { border-color: #dc2626; background: #450a0a; }
@@ -28,15 +28,17 @@
     </div>
   </div>
   <script>
-    let items = [], idx = 0;
-    async function init() {
-      const res = await fetch("./preguntas.json");
-      items = await res.json();
-      render();
-    }
+    const items = [
+      { id: 101633, pregunta: "SEÑALES MANUALES UNIVERSALES: señal de gancho auxiliar.", opciones: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], correcta: 3, explicacion: "Validar esquema contra ASME B30.5/B30.22." },
+      { id: 101630, pregunta: "Peso de tubería: Ø ext 22\", espesor 4 mm, 7,85 ton/m³, largo 6 m.", opciones: ["a) 4,4 Ton", "b) 3,4 Ton", "c) 2,400 Kg", "d) 328 kg"], correcta: 3, explicacion: "Masa teórica cercana a 328-331 kg." },
+      { id: 101631, pregunta: "SEÑALES MANUALES: brazo extendido apuntando hacia un lado.", opciones: ["a) Detener movimiento", "b) Extender Pluma", "c) Sacar estabilizadores", "d) Giro en dirección de la mano", "e) Parada de emergencia"], correcta: 3, explicacion: "Brazo extendido apunta el giro." },
+      { id: 101616, pregunta: "SEÑALES MANUALES: detener el movimiento.", opciones: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], correcta: 2, explicacion: "Detención del movimiento en curso." },
+      { id: 101612, pregunta: "SEÑALES MANUALES: subir lentamente el gancho.", opciones: ["a) Subir lentamente el gancho", "b) Bajar pluma", "c) Detener el movimiento", "d) Utilice Gancho Auxiliar"], correcta: 0, explicacion: "Movimiento lento de gancho." },
+      { id: 101613, pregunta: "SEÑALES MANUALES: subir pluma.", opciones: ["a) Subir pluma y bajar carga", "b) Subir gancho principal", "c) Subir pluma y mantener carga", "d) Enrollar carrete principal", "e) Subir pluma"], correcta: 4, explicacion: "Señal de elevación de pluma." }
+    ];
+    let idx = 0;
     function render() {
       const item = items[idx];
-      if (!item) return;
       document.getElementById("meta").textContent = `ID ${item.id} · Pregunta ${idx + 1}/${items.length}`;
       document.getElementById("q").textContent = item.pregunta;
       const opts = document.getElementById("opts");
@@ -51,18 +53,16 @@
         b.onclick = () => {
           opts.querySelectorAll("button").forEach(x => x.disabled = true);
           b.classList.add(i === item.correcta ? "ok" : "bad");
-          if (i !== item.correcta && opts.children[item.correcta]) {
-            opts.children[item.correcta].classList.add("ok");
-          }
+          if (i !== item.correcta && opts.children[item.correcta]) opts.children[item.correcta].classList.add("ok");
           exp.textContent = item.explicacion || "";
-          exp.hidden = !item.explicacion;
+          exp.hidden = false;
         };
         opts.appendChild(b);
       });
     }
     document.getElementById("prev").onclick = () => { if (idx > 0) { idx--; render(); } };
     document.getElementById("next").onclick = () => { if (idx < items.length - 1) { idx++; render(); } };
-    init();
+    render();
   </script>
 </body>
 </html>
